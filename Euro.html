@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EuroVelvet Luxe - Europe's Finest Odyssey</title>
+    <style>
+        /* Dark Emerald & Gold Luxury Aesthetic */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Lora', serif;
+            background: linear-gradient(135deg, #0a1f15 0%, #1a3a2e 50%, #0f2a20 100%);
+            color: #e8d5b7;
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed; top: 0; width: 100%; 
+            background: rgba(10,31,21,0.97); backdrop-filter: blur(40px);
+            z-index: 1000; padding: 1.5rem 0; box-shadow: 0 15px 80px rgba(0,0,0,0.9);
+            border-bottom: 2px solid rgba(212,165,116,0.5);
+        }
+        
+        .nav-container {
+            max-width: 1600px; margin: 0 auto; padding: 0 5%;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700;
+            background: linear-gradient(135deg, #d4a574, #e8d5b7);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            letter-spacing: -1px;
+        }
+        
+        nav ul {
+            display: flex; list-style: none; gap: 2rem; flex-wrap: wrap;
+        }
+        
+        nav a {
+            color: #e8d5b7; text-decoration: none; padding: 1rem 1.8rem;
+            font-size: 1.05rem; font-weight: 500; position: relative;
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            border-radius: 30px; letter-spacing: 0.5px;
+        }
+        
+        nav a::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(212,165,116,0.2); border-radius: 30px;
+            transform: scale(0); transition: all 0.5s ease; z-index: -1;
+        }
+        
+        nav a:hover {
+            color: #fff; transform: translateY(-4px);
+            text-shadow: 0 0 30px rgba(212,165,116,0.8);
+        }
+        nav a:hover::before { transform: scale(1); }
+
+        /* Hamburger Mobile Menu */
+        .hamburger { display: none; flex-direction: column; cursor: pointer; gap: 4px; }
+        .hamburger span {
+            width: 30px; height: 3px; background: #d4a574;
+            transition: all 0.3s ease; border-radius: 2px;
+        }
+
+        /* Hero */
+        .hero {
+            height: 100vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+            padding: 0 10%; background: 
+                radial-gradient(circle at 20% 80%, rgba(212,165,116,0.2) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(232,213,183,0.15) 0%, transparent 50%),
+                linear-gradient(135deg, #0a1f15 0%, #1a3a2e 100%);
+            position: relative; overflow: hidden;
+        }
+        
+        .hero::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #d4a574, transparent),
+                radial-gradient(2px 2px at 40px 70px, #e8d5b7, transparent),
+                radial-gradient(1px 1px at 90px 40px, #d4a574, transparent),
+                radial-gradient(1px 1px at 130px 80px, #e8d5b7, transparent);
+            background-repeat: repeat; background-size: 200px 100px;
+            animation: particles 30s linear infinite;
+        }
+        
+        @keyframes particles {
+            from { transform: translateY(0) rotate(0deg); }
+            to { transform: translateY(-100px) rotate(360deg); }
+        }
+        
+        .hero h1 {
+            font-family: 'Playfair Display', serif; font-size: clamp(4.5rem, 10vw, 8.5rem);
+            font-weight: 700; background: linear-gradient(135deg, #e8d5b7 0%, #d4a574 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            margin-bottom: 2.5rem; letter-spacing: -2px; position: relative; z-index: 2;
+        }
+        
+        .hero p {
+            font-size: clamp(1.4rem, 4vw, 2.2rem); opacity: 0.95; max-width: 1000px;
+            position: relative; z-index: 2; line-height: 1.5;
+        }
+
+        /* Sections */
+        section { padding: 160px 8% 100px; min-height: 100vh; }
+        h2 {
+            font-family: 'Playfair Display', serif; font-size: clamp(3.5rem, 7vw, 6rem);
+            text-align: center; margin-bottom: 6rem; color: #e8d5b7;
+            position: relative; line-height: 1.2; font-weight: 600;
+        }
+        h2::after {
+            content: ''; display: block; width: 200px; height: 4px;
+            background: linear-gradient(90deg, transparent, #d4a574, #e8d5b7, transparent);
+            margin: 2rem auto;
+        }
+
+        /* Velvet Grid */
+        .velvet-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 5rem; max-width: 1800px; margin: 0 auto;
+        }
+        
+        .city-card {
+            background: linear-gradient(145deg, rgba(26,58,46,0.95), rgba(10,31,21,0.98));
+            padding: 4.5rem; border-radius: 40px; border: 2px solid rgba(212,165,116,0.3);
+            box-shadow: 0 40px 140px rgba(0,0,0,0.9); 
+            transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative; overflow: hidden;
+        }
+        
+        .city-card::before {
+            content: ''; position: absolute; top: 0; left: -150%;
+            width: 100%; height: 100%; background: linear-gradient(90deg,
+                transparent, rgba(212,165,116,0.15), rgba(232,213,183,0.1), transparent);
+            transition: left 1.5s ease;
+        }
+        
+        .city-card:hover {
+            transform: translateY(-30px) scale(1.05);
+            box-shadow: 0 70px 200px rgba(212,165,116,0.4);
+            border-color: rgba(212,165,116,0.8);
+        }
+        .city-card:hover::before { left: 100%; }
+        
+        .city-card h3 {
+            color: #d4a574; font-family: 'Playfair Display', serif;
+            font-size: 2.6rem; margin-bottom: 3rem; font-weight: 700;
+            position: relative; letter-spacing: 0.5px;
+        }
+        .city-card h3::after {
+            content: ''; position: absolute; bottom: -25px; left: 0;
+            width: 100px; height: 4px; background: linear-gradient(90deg, #d4a574, #e8d5b7);
+            border-radius: 2px;
+        }
+        
+        .city-card ul { list-style: none; padding: 0; }
+        .city-card li {
+            padding: 1.8rem 0; border-bottom: 1px solid rgba(232,213,183,0.15);
+            position: relative; padding-left: 4rem; transition: all 0.4s ease;
+            font-size: 1.15rem;
+        }
+        .city-card li:hover {
+            color: #fff; padding-left: 4.5rem;
+            text-shadow: 0 0 15px rgba(212,165,116,0.6);
+        }
+        .city-card li::before {
+            content: '✦'; color: #d4a574; position: absolute; left: 0;
+            font-size: 1.8rem; font-weight: bold;
+        }
+
+        /* Shopping & Pricing */
+        .luxury-panel {
+            background: rgba(26,58,46,0.92); border-radius: 40px; padding: 6rem;
+            margin: 6rem auto; max-width: 1400px; border: 2px solid rgba(212,165,116,0.4);
+            box-shadow: inset 0 1px 0 rgba(232,213,183,0.2);
+        }
+        .shop-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 4rem;
+        }
+        .pricing-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem; margin-top: 4rem;
+        }
+        .price-card {
+            background: linear-gradient(145deg, rgba(10,31,21,0.9), rgba(26,58,46,0.9));
+            padding: 3rem; border-radius: 25px; border: 1px solid rgba(212,165,116,0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(180deg, #0a1f15 0%, #050f0a 100%);
+            padding: 7rem 8% 4rem; text-align: center;
+            border-top: 3px solid rgba(212,165,116,0.5);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hamburger { display: flex; }
+            nav ul { 
+                display: none; position: fixed; top: 80px; left: 0; width: 100%;
+                background: rgba(10,31,21,0.98); flex-direction: column; padding: 2rem;
+                backdrop-filter: blur(30px);
+            }
+            nav ul.active { display: flex; }
+            .velvet-grid, .shop-grid, .pricing-grid { grid-template-columns: 1fr; }
+            section { padding: 140px 6% 80px; }
+            .luxury-panel { padding: 4rem 2.5rem; }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">EuroVelvet Luxe</div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#paris">Paris</a></li>
+                <li><a href="#riviera">French Riviera</a></li>
+                <li><a href="#alps">Swiss Alps</a></li>
+                <li><a href="#lakes">Italian Lakes</a></li>
+                <li><a href="#amalfi">Amalfi Coast</a></li>
+                <li><a href="#santorini">Santorini</a></li>
+                <li><a href="#london">London</a></li>
+                <li><a href="#madrid">Madrid</a></li>
+                <li><a href="#amsterdam">Amsterdam</a></li>
+                <li><a href="#shopping">Shopping</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="home" class="hero">
+        <h1>EuroVelvet Luxe</h1>
+        <p>Europe's Finest 14-Day Odyssey - From Alpine Majesty to Mediterranean Opulence, Curated for the Discerning Elite</p>
+    </section>
+
+    <!-- Paris -->
+    <section id="paris">
+        <h2>Paris<br><span style="color: #d4a574; font-size: 0.6em;">Days 1-2: Eternal Elegance</span></h2>
+        <div class="velvet-grid">
+            <div class="city-card">
+                <h3>✨ Paris</h3>
+                <ul>
+                    <li>Ritz Paris - Imperial Suite with private terrace</li>
+                    <li>Private Eiffel Tower dinner - Chef Alain Ducasse</li>
+                    <li>Ladurée macaron masterclass in private salon</li>
+                    <li>Hermès Birkin waitlist + Place Vendôme jewelers</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- French Riviera -->
+    <section id="riviera" style="background: rgba(10,31,21,0.6);">
+        <h2>French Riviera<br><span style="color: #d4a574; font-size: 0.6em;">Days 3-4: Côte d'Azur</span></h2>
+        <div class="velvet-grid">
+            <div class="city-card">
+                <h3>🌊 French Riviera</h3>
+                <ul>
+                    <li>Hotel du Cap-Eden-Roc Grand Villa</li>
+                    <li>Private yacht Monaco Grand Prix circuit</li>
+                    <li>Michelin dinner at Louis XV (Côte d'Azur)</li>
+                    <li>Hermès Cannes flagship + Cartier boutique</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Swiss Alps -->
+    <section id="alps">
+        <h2>Swiss Alps<br><span style="color: #d4a574; font-size: 0.6em;">Days 5-6: Alpine Majesty</span></h2>
+        <div class="velvet-grid">
+            <div class="city-card">
+                <h3>🏔️ Swiss Alps</h3>
+                <ul>
+                    <li>Gstaad private Wispile chalet (2,000m)</li>
+                    <li>Matterhorn heli-skiing with IFMGA guide</li>
+                    <li>Gstaad Palace gourmet alpine menu</li>
+                    <li>Sprüngli Luxemburgerli + Läderach slabs</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Italian Lakes -->
+    <div class="velvet-grid">
+        <section id="lakes">
+            <h2>Italian Lakes<br><span style="color: #d4a574; font-size: 0.6em;">Days 7-8: Lake Como</span></h2>
+            <div class="city-card">
+                <h3>🏞️ Italian Lakes</h3>
+                <ul>
+                    <li>Villa d'Este Como - Cardinal Suite lakefront</li>
+                    <li>Private boat with Verdi opera quartet</li>
+                    <li>Bulgari tasting at historic Como villa</li>
+                    <li>Ferragamo Capri + Bottega Veneta Venice</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Amalfi Coast -->
+        <section id="amalfi">
+            <h2>Amalfi Coast<br><span style="color: #d4a574; font-size: 0.6em;">Days 9-10: Divine Coastline</span></h2>
+            <div class="city-card">
+                <h3>🌅 Amalfi Coast</h3>
+                <ul>
+                    <li>Monastero Santa Rosa cliffside suite</li>
+                    <li>Path of Lemons private limousine tour</li>
+                    <li>Positano sunset dinner (1-star Michelin)</li>
+                    <li>Positano artisan jewelry workshops</li>
+                </ul>
+            </div>
+        </section>
+    </div>
+
+    <!-- Santorini -->
+    <section id="santorini">
+        <h2>Santorini<br><span style="color: #d4a574; font-size: 0.6em;">Days 11-12: Aegean Dreams</span></h2>
+        <div class="velvet-grid">
+            <div class="city-card">
+                <h3>🏺 Santorini</h3>
+                <ul>
+                    <li>Canaves Oia Epitome - Infinity caldera suite</li>
+                    <li>Private volcano + caldera dinner cruise</li>
+                    <li>18k gold evil eye Mykonos artisans</li>
+                    <li>Assos sunset dining (Oia's finest)</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- London & Madrid -->
+    <div class="velvet-grid">
+        <section id="london">
+            <h2>London<br><span style="color: #d4a574; font-size: 0.6em;">Day 13: Royal Splendor</span></h2>
+            <div class="city-card">
+                <h3>👑 London</h3>
+                <ul>
+                    <li>Claridge's Penthouse with private butler</li>
+                    <li>Fortnum & Mason luxury hamper curation</li>
+                    <li>Savile Row bespoke (Henry Poole & Co)</li>
+                    <li>Mayfair private tailoring session</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="madrid">
+            <h2>Madrid<br><span style="color: #d4a574; font-size: 0.6em;">Day 14: Grand Finale</span></h2>
+            <div class="city-card">
+                <h3>🇪🇸 Madrid</h3>
+                <ul>
+                    <li>Rosewood Villa Magna Royal Suite</li>
+                    <li>Private jamón ibérico cutting masterclass</li>
+                    <li>Loewe leather workshop (Gran Vía flagship)</li>
+                    <li>Private flamenco dinner at Corral de la Morería</li>
+                </ul>
+            </div>
+        </section>
+    </div>
+
+    <!-- Amsterdam -->
+    <section id="amsterdam">
+        <h2>Amsterdam<br><span style="color: #d4a574; font-size: 0.6em;">Cultural Gem</span></h2>
+        <div class="velvet-grid">
+            <div class="city-card">
+                <h3>🌷 Amsterdam</h3>
+                <ul>
+                    <li>Conservatorium Hotel Canal Suite</li>
+                    <li>Royal Delft porcelain private workshop</li>
+                    <li>Gassan diamond polishing demonstration</li>
+                    <li>Private Rijksmuseum after-hours tour</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shopping Guide -->
+    <section id="shopping">
+        <h2>Luxury Shopping Codex</h2>
+        <div class="luxury-panel">
+            <div class="shop-grid">
+                <div>
+                    <h3 style="color: #d4a574; font-size: 2.2rem; margin-bottom: 2.5rem; text-align: center;">👜 France & Italy</h3>
+                    <ul style="font-size: 1.2rem;">
+                        <li>👜 Paris: Hermès Birkin waitlist, Place Vendôme</li>
+                        <li>👞 Italy: Ferragamo Capri, Bottega Veneta Venice</li>
+                        <li>💍 Amalfi: Positano artisan jewelry</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 style="color: #d4a574; font-size: 2.2rem; margin-bottom: 2.5rem; text-align: center;">🍫 Alps & Greece</h3>
+                    <ul style="font-size: 1.2rem;">
+                        <li>🍫 Switzerland: Sprüngli Luxemburgerli, Läderach</li>
+                        <li>💍 Greece: 18k gold evil eye (Mykonos artisans)</li>
+                        <li>🏺 Amsterdam: Royal Delft porcelain, Gassan diamonds</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 style="color: #d4a574; font-size: 2.2rem; margin-bottom: 2.5rem; text-align: center;">🇬🇧 UK & Spain</h3>
+                    <ul style="font-size: 1.2rem;">
+                        <li>🧥 London: Savile Row bespoke (Henry Poole & Co)</li>
+                        <li>🇪🇸 Spain: Loewe leather workshop (Madrid Gran Vía)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing">
+        <h2>Investment in Excellence</h2>
+        <div class="luxury-panel">
+            <h3 style="text-align: center; font-size: 3rem; margin-bottom: 4rem; color: #d4a574;">
+                €125,000 per person
+            </h3>
+            <div class="pricing-grid">
+                <div class="price-card">
+                    <h4 style="color: #e8d5b7; margin-bottom: 2rem;">Core Experience</h4>
+                    <ul style="font-size: 1.1rem;">
+                        <li>Private jet inter-city: €45,000</li>
+                        <li>5-star suite accommodations: €35,000</li>
+                        <li>Michelin dining/yachts: €20,000</li>
+                        <li>Private guides/helicopters: €15,000</li>
+                        <li>Shopping/concierge: €10,000</li>
+                    </ul>
+                </div>
+                <div class="price-card">
+                    <h4 style="color: #e8d5b7; margin-bottom: 2rem;">Signature Upgrades</h4>
+                    <ul style="font-size: 1.1rem;">
+                        <li>+€25,000 Private island extension</li>
+                        <li>+€15,000 Personal luxury shopper</li>
+                        <li>+€10,000 Private jet buyout</li>
+                        <li>+€8,000 Bespoke jewelry commission</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 EuroVelvet Luxe | Europe's Premier Private Journey | Curated Exclusively for the Global Elite</p>
+    </footer>
+
+    <script>
+        // Mobile hamburger menu
+        const hamburger = document.querySelector('.hamburger');
+        const navUl = document.querySelector('nav ul');
+        hamburger.addEventListener('click', () => {
+            navUl.classList.toggle('active');
+            hamburger.classList.toggle('open');
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+                navUl.classList.remove('active');
+            });
+        });
+
+        // Navbar scroll effect
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            const nav = document.querySelector('nav');
+            if (currentScroll > lastScroll && currentScroll > 150) {
+                nav.style.transform = 'translateY(-100%)';
+            } else {
+                nav.style.transform = 'translateY(0)';
+            }
+            lastScroll = currentScroll;
+        });
+
+        // Parallax effect
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            document.querySelectorAll('.city-card').forEach((el, i) => {
+                el.style.transform = `translateY(${scrolled * 0.4 * (i + 1) * 0.01}px)`;
+            });
+        });
+    </script>
+</body>
+</html>

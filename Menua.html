@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Al-Majlis • Fine Arabic Dining</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@500;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #0f0705;
+      color: #e8d9c5;
+      font-family: 'Cormorant Garamond', serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+    header {
+      text-align: center;
+      padding: 100px 20px 60px;
+      background: linear-gradient(to bottom, rgba(15,7,5,0.4), #0f0705);
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 4.8rem;
+      color: #d4af37;
+      letter-spacing: 8px;
+      text-shadow: 0 0 30px rgba(212,175,55,0.3);
+      margin-bottom: 10px;
+    }
+    .subtitle {
+      font-family: 'Scheherazade New', serif;
+      font-size: 1.8rem;
+      color: #a68a64;
+      letter-spacing: 3px;
+      margin-bottom: 20px;
+    }
+    .tag {
+      font-size: 1.1rem;
+      color: #8c6f4c;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.2rem;
+      color: #d4af37;
+      text-align: center;
+      margin: 80px 0 50px;
+      position: relative;
+    }
+    h2::after {
+      content: '✦';
+      display: block;
+      font-size: 1.4rem;
+      color: #a68a64;
+      margin-top: 15px;
+      letter-spacing: 10px;
+    }
+
+    .section {
+      margin-bottom: 80px;
+    }
+
+    .category {
+      margin-bottom: 50px;
+    }
+    .category h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      color: #d4af37;
+      margin-bottom: 25px;
+      border-bottom: 1px solid rgba(212,175,55,0.2);
+      padding-bottom: 12px;
+    }
+
+    .item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 28px;
+      padding-bottom: 18px;
+      border-bottom: 1px dashed rgba(168,138,100,0.15);
+    }
+    .item-name {
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: #f5e9d8;
+    }
+    .item-desc {
+      font-size: 1.05rem;
+      color: #c9b8a0;
+      margin-top: 4px;
+      font-style: italic;
+    }
+    .item-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      color: #d4af37;
+      font-weight: bold;
+      white-space: nowrap;
+      min-width: 90px;
+      text-align: right;
+    }
+
+    .highlight {
+      color: #ffcc66;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      padding: 60px 20px 100px;
+      color: #8c6f4c;
+      font-size: 1rem;
+      border-top: 1px solid rgba(212,175,55,0.1);
+    }
+    footer .arabic {
+      font-family: 'Scheherazade New', serif;
+      font-size: 1.4rem;
+      margin-top: 15px;
+      color: #a68a64;
+    }
+
+    @media (max-width: 768px) {
+      .logo { font-size: 3.8rem; }
+      h2 { font-size: 2.6rem; }
+      .item { flex-direction: column; align-items: flex-start; }
+      .item-price { text-align: left; margin-top: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="logo">AL-MAJLIS</div>
+      <div class="subtitle">Fine Arabic Cuisine</div>
+      <div class="tag">Experience the Essence of the Levant • التراث العربي الأصيل</div>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <div class="section">
+      <h2>Mezze & Starters</h2>
+      <div class="category">
+        <div class="item">
+          <div>
+            <div class="item-name">Hummus Bil Lahme</div>
+            <div class="item-desc">Creamy chickpea tahini dip topped with tender spiced lamb & pine nuts</div>
+          </div>
+          <div class="item-price">₹580</div>
+        </div>
+        <div class="item">
+          <div>
+            <div class="item-name">Mutabbal</div>
+            <div class="item-desc">Smoked eggplant with tahini, garlic & pomegranate molasses</div>
+          </div>
+          <div class="item-price">₹520</div>
+        </div>
+        <div class="item">
+          <div>
+            <div class="item-name">Labneh with Za'atar & Olive Oil</div>
+            <div class="item-desc">Strained yogurt, extra virgin olive oil, za'atar & sumac</div>
+          </div>
+          <div class="item-price">₹480</div>
+        </div>
+        <div class="item">
+          <div>
+            <div class="item-name highlight">Za'atar Naan</div>
+            <div class="item-desc">Freshly baked naan brushed with za'atar, olive oil & sesame — served warm</div>
+          </div>
+          <div class="item-price">₹420</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Signature Platters</h2>
+      <div class="category">
+        <div class="item">
+          <div>
+            <div class="item-name highlight">Shawarma Kebab Platter (Mixed)</div>
+            <div class="item-desc">Combination of succulent chicken shawarma & lamb kofta kebabs, garlic toum, tahini, fattoush salad, rice, grilled vegetables, pickles & fresh za'atar naan</div>
+          </div>
+          <div class="item-price">₹1,480</div>
+        </div>
+        <div class="item">
+          <div>
+            <div class="item-name">Mixed Grill Majlis Platter</div>
+            <div class="item-desc">Lamb chops, chicken taouk, kafta, shish tawook — served with saffron rice, grilled tomatoes & Arabic salad</div>
+          </div>
+          <div class="item-price">₹1,980</div>
+        </div>
+        <div class="item">
+          <div>
+            <div class="item-name">Lamb Mansaf (for 2)</div>
+            <div class="item-desc">Slow-cooked tender lamb in fermented yogurt sauce, over aromatic rice with toasted almonds & parsley</div>
+          </div>
+          <div class="item-price">₹2,480</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Main Courses</h2>
+      <div class="category">
+        <div class="item">
+          <div>
+            <div class="item-name">Chicken Machboos</div>
+            <div class="item-desc">Spiced chicken & basmati rice cooked with saffron, rose water, dried lime & caramelized onions</div>
+          </div>
+          <div class="item-price">₹1,180</div>
+        </div>
+        <div class="item">
+          <div>
+            <div class="item-name">Lamb Tagine with Apricots & Almonds</div>
+            <div class="item-desc">Slow-braised Moroccan-style lamb with dried fruits, warm spices & honey glaze</div>
+          </div>
+          <div class="item-price">₹1,680</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Desserts</h2>
+      <div class="category">
+        <div class="item">
+          <div>
+            <div class="item-name">Kunafa Nabulsi</div>
+            <div class="item-desc">Crispy kataifi pastry filled with mozzarella, soaked in rose & orange blossom syrup</div>
+          </div>
+          <div class="item-price">₹680</div>
+        </div>
+        <div class="item">
+          <div>
+            <div class="item-name">Baklava Selection</div>
+            <div class="item-desc">Pistachio, walnut & almond layers with honey syrup</div>
+          </div>
+          <div class="item-price">₹580</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <div class="container">
+      Al-Majlis • Fine Arabic Dining<br>
+      Reservations Recommended • valet parking available
+      <div class="arabic">بسم الله الرحمن الرحيم • مرحبا بكم في مجلسنا</div>
+    </div>
+  </footer>
+
+</body>
+</html>

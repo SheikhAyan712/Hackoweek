@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SymbiTech 2026 | Symbiosis Institute of Technology</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: #0d001a; /* Dark purple-black base */
+      color: #f0e6ff; /* Light lavender text */
+      overflow-x: hidden;
+    }
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #2a004a, #4a148c, #1a237e); /* Purple to deep blue-purple */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: radial-gradient(circle at 30% 40%, rgba(0,212,255,0.12) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .content {
+      z-index: 2;
+      padding: 20px;
+      max-width: 1100px;
+    }
+    h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(3.5rem, 12vw, 9rem);
+      background: linear-gradient(90deg, #7c4dff, #00d4ff, #ff4081, #7c4dff); /* Purple-Teal-Pink gradient */
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 50px rgba(124,77,255,0.7), 0 0 30px rgba(0,212,255,0.5);
+      margin-bottom: 0.4rem;
+      letter-spacing: 6px;
+    }
+    .tagline {
+      font-size: 1.6rem;
+      margin: 1rem 0 2.5rem;
+      opacity: 0.92;
+      letter-spacing: 1.2px;
+      color: #e0d4ff;
+    }
+    .dates {
+      font-size: 1.8rem;
+      color: #00d4ff; /* Teal accent */
+      margin-bottom: 2rem;
+      font-weight: bold;
+      text-shadow: 0 0 25px rgba(0,212,255,0.7);
+    }
+    .btn {
+      display: inline-block;
+      padding: 16px 48px;
+      margin: 12px;
+      font-size: 1.3rem;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 50px;
+      transition: all 0.4s;
+      letter-spacing: 1px;
+    }
+    .btn-primary {
+      background: linear-gradient(45deg, #7c4dff, #00d4ff); /* Purple to Teal */
+      color: white;
+      box-shadow: 0 0 35px rgba(124,77,255,0.6), 0 0 20px rgba(0,212,255,0.4);
+    }
+    .btn-primary:hover {
+      transform: translateY(-6px) scale(1.06);
+      box-shadow: 0 0 70px rgba(124,77,255,0.9), 0 0 40px rgba(0,212,255,0.7);
+    }
+    .btn-outline {
+      border: 2px solid #00d4ff;
+      color: #00d4ff;
+    }
+    .btn-outline:hover {
+      background: rgba(0,212,255,0.18);
+      transform: translateY(-4px);
+      box-shadow: 0 0 30px rgba(0,212,255,0.5);
+    }
+
+    section {
+      padding: 100px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 3.5rem;
+      text-align: center;
+      margin-bottom: 60px;
+      background: linear-gradient(90deg, #7c4dff, #00d4ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 20px rgba(124,77,255,0.5);
+    }
+
+    .events-grid, .sponsors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+    }
+    .card {
+      background: rgba(30,10,60,0.55); /* Semi-transparent purple */
+      border: 1px solid rgba(124,77,255,0.25);
+      border-radius: 16px;
+      padding: 30px;
+      backdrop-filter: blur(12px);
+      transition: all 0.4s;
+      text-align: center;
+    }
+    .card:hover {
+      transform: translateY(-15px);
+      border-color: #00d4ff;
+      box-shadow: 0 0 50px rgba(0,212,255,0.45), 0 0 25px rgba(124,77,255,0.3);
+    }
+    .card h3 {
+      color: #00d4ff; /* Teal for headings */
+      margin-bottom: 1rem;
+      font-size: 1.6rem;
+      text-shadow: 0 0 10px rgba(0,212,255,0.6);
+    }
+
+    footer {
+      text-align: center;
+      padding: 60px 20px;
+      background: #0d001a;
+      border-top: 1px solid #4a148c;
+    }
+    footer a {
+      color: #00d4ff;
+      text-decoration: none;
+    }
+
+    @media (max-width: 768px) {
+      h1 { font-size: 5rem; }
+      .tagline { font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Same HTML content as before, only style changed -->
+
+  <section class="hero">
+    <div class="content">
+      <h1>SYMBITECH</h1>
+      <p class="tagline">Annual Technical Festival of Symbiosis Institute of Technology</p>
+      <div class="dates">24 – 25 January 2026</div>
+      
+      <a href="#register" class="btn btn-primary">Register Now</a>
+      <a href="#events" class="btn btn-outline">Explore Events</a>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>About SymbiTech</h2>
+    <p style="font-size:1.3rem; line-height:1.8; max-width:900px; margin:0 auto; text-align:center; opacity:0.9;">
+      SymbiTech is the flagship techno-cultural fest of Symbiosis Institute of Technology, Pune.  
+      Get ready for 2 days packed with Robotics, Coding battles, Hackathons, Technical workshops,  
+      Drone races, AI challenges, Gaming tournaments, Celebrity nights and much more!  
+      <br><br>
+      <strong>Join 10,000+ tech enthusiasts and innovators.</strong>
+    </p>
+  </section>
+
+  <section id="events">
+    <h2>Featured Events</h2>
+    <div class="events-grid">
+      <div class="card">
+        <h3>RoboWar 3.0</h3>
+        <p>Battle of the Bots – Destroy or be destroyed!</p>
+      </div>
+      <div class="card">
+        <h3>CodeRush</h3>
+        <p>24-hour Coding Marathon | ₹1,00,000+ prizes</p>
+      </div>
+      <div class="card">
+        <h3>Drone Racing League</h3>
+        <p>High-speed FPV drone racing circuit</p>
+      </div>
+      <div class="card">
+        <h3>AI & ML Hackathon</h3>
+        <p>Build real-world AI solutions</p>
+      </div>
+      <div class="card">
+        <h3>Line Follower & Sumo Bot</h3>
+        <p>Classic robotics showdowns</p>
+      </div>
+      <div class="card">
+        <h3>Workshops</h3>
+        <p>IoT • Web3 • Cybersecurity • AR/VR</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="sponsors">
+    <h2>Our Sponsors</h2>
+    <div class="sponsors-grid">
+      <div class="card"><h3>Coming Soon</h3><p>Big names joining soon...</p></div>
+      <div class="card"><h3>Coming Soon</h3><p>Big names joining soon...</p></div>
+      <div class="card"><h3>Coming Soon</h3><p>Big names joining soon...</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 SymbiTech | Symbiosis Institute of Technology, Pune</p>
+    <p>Follow us: 
+      <a href="https://instagram.com/symbitech" target="_blank">Instagram</a> • 
+      <a href="#" target="_blank">X</a> • 
+      <a href="#" target="_blank">LinkedIn</a>
+    </p>
+    <p style="margin-top:20px; font-size:0.95rem; opacity:0.7;">
+      Designed with 🔥 by Chad • Inspired by the spirit of innovation
+    </p>
+  </footer>
+
+</body>
+</html>

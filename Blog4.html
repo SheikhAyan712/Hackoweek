@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swiss Alpine Majesty - Luxury Odyssey</title>
+    <style>
+        /* Emerald Velvet Luxury Theme */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Lora', 'Crimson Text', serif;
+            background: linear-gradient(135deg, #0f2f1e 0%, #1a3c34 40%, #2d5a4a 100%);
+            color: #d4e4d8;
+            line-height: 1.9;
+            overflow-x: hidden;
+        }
+
+        /* Enhanced Navigation - Fixed Emerald Bar */
+        nav {
+            position: fixed; top: 0; width: 100%; 
+            background: rgba(15,47,30,0.97); backdrop-filter: blur(35px);
+            z-index: 1000; padding: 1.8rem 0; box-shadow: 0 12px 70px rgba(0,0,0,0.8);
+            border-bottom: 2px solid rgba(76,175,141,0.6);
+        }
+        
+        nav .nav-container {
+            max-width: 1400px; margin: 0 auto; padding: 0 5%;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        
+        nav .logo {
+            font-family: 'Crimson Text', serif; font-size: 1.6rem; font-weight: 700;
+            background: linear-gradient(135deg, #4caf8d, #a8e6cf); 
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        
+        nav ul {
+            display: flex; list-style: none; gap: 2.5rem;
+        }
+        
+        nav a {
+            color: #d4e4d8; text-decoration: none; padding: 0.9rem 1.8rem;
+            font-size: 1.1rem; font-weight: 500; position: relative;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            letter-spacing: 0.8px; border-radius: 25px;
+        }
+        
+        nav a::before {
+            content: ''; position: absolute; top: 0; left: 0;
+            right: 0; bottom: 0; background: rgba(76,175,141,0.2);
+            border-radius: 25px; transform: scale(0); transition: all 0.4s ease;
+            z-index: -1;
+        }
+        
+        nav a:hover {
+            color: #ffffff; transform: translateY(-3px);
+            text-shadow: 0 0 20px rgba(76,175,141,0.8);
+        }
+        nav a:hover::before { transform: scale(1); }
+
+        /* Hero */
+        .hero {
+            height: 100vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+            padding: 0 10%; background: 
+                radial-gradient(circle at 20% 80%, rgba(168,230,207,0.2) 0%, transparent 50%),
+                radial-gradient(circle at 80% 30%, rgba(76,175,141,0.15) 0%, transparent 50%),
+                linear-gradient(135deg, #0f2f1e 0%, #2d5a4a 100%);
+            position: relative; overflow: hidden;
+        }
+        
+        .hero::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: url('image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="1.5" fill="%234caf8d" opacity="0.3"/><circle cx="80" cy="70" r="1" fill="%23a8e6cf" opacity="0.2"/><circle cx="50" cy="30" r="0.8" fill="%234caf8d" opacity="0.25"/></svg>');
+            animation: sparkle 25s ease-in-out infinite;
+        }
+        
+        @keyframes sparkle {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        
+        .hero h1 {
+            font-size: clamp(4.2rem, 10vw, 8rem); font-weight: 700; line-height: 1.1;
+            background: linear-gradient(135deg, #a8e6cf 0%, #4caf8d 50%, #ffffff 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            margin-bottom: 2.5rem; letter-spacing: -1px; position: relative; z-index: 2;
+        }
+        
+        .hero p { 
+            font-size: clamp(1.4rem, 3.5vw, 2rem); opacity: 0.95; max-width: 900px;
+            position: relative; z-index: 2;
+        }
+
+        /* Main Content */
+        section { padding: 160px 8% 100px; min-height: 100vh; }
+        h2 { 
+            font-size: clamp(3.2rem, 6.5vw, 5.5rem); text-align: center; margin-bottom: 6rem;
+            color: #d4e4d8; font-weight: 600; position: relative; line-height: 1.2;
+        }
+        h2::after {
+            content: ''; display: block; width: 150px; height: 4px;
+            background: linear-gradient(90deg, transparent, #4caf8d, #a8e6cf, transparent);
+            margin: 2rem auto 0;
+        }
+
+        /* Emerald Grid */
+        .emerald-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+            gap: 4.5rem; max-width: 1800px; margin: 0 auto;
+        }
+        
+        .day {
+            background: linear-gradient(145deg, rgba(26,60,52,0.96), rgba(15,47,30,0.98));
+            padding: 4rem; border-radius: 35px; border: 1px solid rgba(76,175,141,0.4);
+            box-shadow: 0 35px 120px rgba(0,0,0,0.85); 
+            transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative; overflow: hidden;
+        }
+        
+        .day::before {
+            content: ''; position: absolute; top: 0; left: -120%;
+            width: 100%; height: 100%; background: linear-gradient(90deg, 
+                transparent, rgba(76,175,141,0.12), rgba(168,230,207,0.08), transparent);
+            transition: left 1.2s ease;
+        }
+        
+        .day:hover {
+            transform: translateY(-25px) scale(1.04);
+            box-shadow: 0 60px 180px rgba(76,175,141,0.35);
+            border-color: rgba(76,175,141,0.8);
+        }
+        .day:hover::before { left: 100%; }
+        
+        .day h3 {
+            color: #4caf8d; font-size: 2.4rem; margin-bottom: 2.5rem; font-weight: 600;
+            position: relative; letter-spacing: 0.5px;
+        }
+        .day h3::after {
+            content: ''; position: absolute; bottom: -20px; left: 0;
+            width: 80px; height: 4px; background: linear-gradient(90deg, #4caf8d, #a8e6cf);
+            border-radius: 2px;
+        }
+        
+        .day ul { list-style: none; padding: 0; }
+        .day li {
+            padding: 1.6rem 0; border-bottom: 1px solid rgba(212,228,216,0.12);
+            position: relative; padding-left: 3.5rem; transition: all 0.4s ease;
+            font-size: 1.1rem;
+        }
+        .day li:hover { 
+            color: #f8fafc; padding-left: 4rem; 
+            text-shadow: 0 0 10px rgba(76,175,141,0.5);
+        }
+        .day li::before {
+            content: '✦'; color: #4caf8d; position: absolute; left: 0;
+            font-size: 1.6rem; font-weight: bold;
+        }
+
+        /* Specialty Cards */
+        .specialty {
+            background: rgba(26,60,52,0.92); border-radius: 35px; padding: 5rem;
+            margin: 5rem auto; max-width: 1200px; border: 2px solid rgba(76,175,141,0.3);
+            box-shadow: inset 0 1px 0 rgba(168,230,207,0.1);
+        }
+        .specialty-grid { 
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); 
+            gap: 4rem; 
+        }
+        .specialty h4 {
+            color: #a8e6cf; font-size: 1.8rem; margin-bottom: 2rem;
+            text-align: center; font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(180deg, #0f2f1e 0%, #081a12 100%);
+            padding: 6rem 8% 4rem; text-align: center;
+            border-top: 2px solid rgba(76,175,141,0.4);
+        }
+        footer p { 
+            opacity: 0.9; font-size: 1rem; letter-spacing: 1.5px;
+            font-family: 'Lora', serif;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul { flex-wrap: wrap; gap: 1rem; justify-content: center; }
+            nav a { padding: 0.8rem 1.2rem; font-size: 1rem; }
+            .emerald-grid { grid-template-columns: 1fr; gap: 3rem; }
+            section { padding: 140px 6% 80px; }
+            .specialty { padding: 3rem 2rem; }
+            .specialty-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700&family=Crimson+Text:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Enhanced Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">Swiss Majesty</div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#zurich">Zürich</a></li>
+                <li><a href="#geneva">Lake Geneva</a></li>
+                <li><a href="#zermatt">Zermatt</a></li>
+                <li><a href="#lucerne">Lucerne</a></li>
+                <li><a href="#gstaad">Gstaad</a></li>
+                <li><a href="#specialties">Specialties</a></li>
+                <li><a href="#guide">Travel Guide</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <h1>Swiss Alpine Majesty</h1>
+        <p>Unrivaled luxury across Switzerland's most breathtaking destinations. From Zürich's sophistication to Zermatt's Matterhorn drama, Lake Geneva's romance, Lucerne's fairytale allure, and Gstaad's alpine exclusivity.</p>
+    </section>
+
+    <!-- Zürich -->
+    <section id="zurich">
+        <h2>Zürich<br><span style="color: #4caf8d; font-size: 0.65em; font-weight: 400;">Urban Elegance</span></h2>
+        <div class="emerald-grid">
+            <div class="day">
+                <h3>Days 1-2: Golden City</h3>
+                <ul>
+                    <li>Baur au Lac - Park suite with private lakeside terrace</li>
+                    <li>Private Altstadt architectural tour with historian</li>
+                    <li>Pavillon - 2 Michelin stars, seasonal tasting menu</li>
+                    <li>Bahnhofstrasse with personal luxury shopper</li>
+                </ul>
+            </div>
+            <div class="day">
+                <h3>Day 3: Artisans</h3>
+                <ul>
+                    <li>Läderach Grand Cru chocolate pairing session</li>
+                    <li>IWC Schaffhausen private watch manufacture tour</li>
+                    <li>Lake Zürich sunset cruise with live harpist</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lake Geneva -->
+    <section id="geneva" style="background: rgba(15,47,30,0.6);">
+        <h2>Lake Geneva<br><span style="color: #4caf8d; font-size: 0.65em;">Riviera Romance</span></h2>
+        <div class="emerald-grid">
+            <div class="day">
+                <h3>Days 4-6: Lakeside Opulence</h3>
+                <ul>
+                    <li>Fairmont Le Montreux Palace Royal suite</li>
+                    <li>Private paddle steamer sunset voyage</li>
+                    <li>Chillon Castle exclusive evening access</li>
+                    <li>Lavaux UNESCO vineyard helicopter tour</li>
+                </ul>
+            </div>
+            <div class="day">
+                <h3>Day 7: Gruyères</h3>
+                <ul>
+                    <li>Cailler chocolate factory private masterclass</li>
+                    <li>Maison du Gruyère AOP cheese cellar tour</li>
+                    <li>HR Giger Museum after-hours viewing</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Zermatt -->
+    <section id="zermatt">
+        <h2>Zermatt<br><span style="color: #4caf8d; font-size: 0.65em;">Matterhorn Majesty</span></h2>
+        <div class="emerald-grid">
+            <div class="day">
+                <h3>Days 8-10: Alpine Heights</h3>
+                <ul>
+                    <li>Riffelalp Resort 2222m Matterhorn suite</li>
+                    <li>Gornergrat Observatory private dinner</li>
+                    <li>Matterhorn Glacier Paradise snowmobile</li>
+                    <li>Heli-skiing with IFMGA guide</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lucerne -->
+    <section id="lucerne">
+        <h2>Lucerne<br><span style="color: #4caf8d; font-size: 0.65em;">Fairytale Lakes</span></h2>
+        <div class="emerald-grid">
+            <div class="day">
+                <h3>Days 11-12: Lakeside Dreams</h3>
+                <ul>
+                    <li>Bürgenstock infinity pool residence</li>
+                    <li>Private yacht with champagne sunset</li>
+                    <li>Pilatus Dragon Ride + paragliding</li>
+                    <li>Jesuit Church private classical concert</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gstaad -->
+    <section id="gstaad">
+        <h2>Gstaad<br><span style="color: #4caf8d; font-size: 0.65em;">Alpine Exclusivity</span></h2>
+        <div class="emerald-grid">
+            <div class="day">
+                <h3>Days 13-14: Mountain Finale</h3>
+                <ul>
+                    <li>Wispile private chalet (2,000m elevation)</li>
+                    <li>Gstaad Palace gourmet alpine menu</li>
+                    <li>Cheval Blanc 24k gold spa ritual</li>
+                    <li>Private helicopter to Zürich</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Swiss Specialties -->
+    <section id="specialties">
+        <h2>Swiss Culinary Treasures</h2>
+        <div class="specialty">
+            <div class="specialty-grid">
+                <div>
+                    <h4>🧀 Premier Cheeses</h4>
+                    <ul>
+                        <li><strong>Gruyère AOP:</strong> Maison du Gruyère (Gruyères)</li>
+                        <li><strong>Emmentaler:</strong> Schaukäserei Affoltern</li>
+                        <li><strong>Appenzeller:</strong> Appenzeller Käse-Museum</li>
+                        <li><strong>Best Retail:</strong> Globus Delikatessen (Zürich)</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>🍫 Chocolate Masters</h4>
+                    <ul>
+                        <li><strong>Lindt:</strong> Home of Chocolate (Kilchberg)</li>
+                        <li><strong>Läderach:</strong> Flagship Café (Zürich)</li>
+                        <li><strong>Sprüngli:</strong> Confiserie Sprüngli (Zürich)</li>
+                        <li><strong>Cailler:</strong> Broc Factory Experience</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>🎁 Luxury Gifts</h4>
+                    <ul>
+                        <li><strong>Watches:</strong> Bucherer (Zürich/Lucerne)</li>
+                        <li><strong>Knives:</strong> Victorinox Flagship (Zermatt)</li>
+                        <li><strong>Jewelry:</strong> Gübelin (Zürich Bahnhofstrasse)</li>
+                        <li><strong>Spa:</strong> Alpine Herbals (Gstaad)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Travel Guide -->
+    <section id="guide">
+        <h2>Luxury Travel Codex</h2>
+        <div class="emerald-grid">
+            <div class="day">
+                <h3>Essential Details</h3>
+                <ul>
+                    <li><strong>Duration:</strong> 14 days all-inclusive</li>
+                    <li><strong>Budget:</strong> CHF 95,000+ per person</li>
+                    <li><strong>Best Season:</strong> June-Sept (summer), Dec-April (winter)</li>
+                    <li><strong>Private Aviation:</strong> JetClass Switzerland</li>
+                </ul>
+            </div>
+            <div class="day">
+                <h3>Booking Essentials</h3>
+                <ul>
+                    <li><strong>Concierge:</strong> Abercrombie & Kent Switzerland</li>
+                    <li><strong>Chalets:</strong> Luxury Chalet Finder</li>
+                    <li><strong>Trains:</strong> GoldenPass Express charters</li>
+                    <li><strong>Helicopters:</strong> Air Glaciers</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Swiss Alpine Majesty | Switzerland's Ultimate Luxury Experience | Curated for the Elite Traveler</p>
+    </footer>
+
+    <script>
+        // Enhanced smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // Parallax scrolling
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            document.querySelectorAll('.day').forEach((el, i) => {
+                el.style.transform = `translateY(${scrolled * 0.3 * (i+1) * 0.01}px)`;
+            });
+        });
+
+        // Navbar hide/show on scroll
+        let lastScrollY = 0;
+        window.addEventListener('scroll', () => {
+            const currentScrollY = window.pageYOffset;
+            const nav = document.querySelector('nav');
+            if (currentScrollY > lastScrollY && currentScrollY > 200) {
+                nav.style.transform = 'translateY(-100%)';
+            } else {
+                nav.style.transform = 'translateY(0)';
+            }
+            lastScrollY = currentScrollY;
+        });
+    </script>
+</body>
+</html>
